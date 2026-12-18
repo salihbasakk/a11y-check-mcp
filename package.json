@@ -1,0 +1,60 @@
+{
+  "name": "a11y-check-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for auditing web pages and localhost dev servers for Accessibility (WCAG/axe-core), SEO, and broken links with CSS selectors and HTML snippets.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "a11y-check-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/audit.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/salihbasakk/a11y-check-mcp.git"
+  },
+  "homepage": "https://github.com/salihbasakk/a11y-check-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/salihbasakk/a11y-check-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "accessibility",
+    "a11y",
+    "seo",
+    "axe-core",
+    "playwright",
+    "broken-links",
+    "wcag"
+  ],
+  "author": "Salih Başak <salihbasakk@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "playwright": "^1.52.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
