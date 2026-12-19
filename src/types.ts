@@ -11,6 +11,8 @@ export interface PageLoadOptions {
   };
   waitUntil?: WaitUntilStrategy;
   timeoutMs?: number;
+  /** Optional init script injected before navigation (used for Core Web Vitals observers). */
+  initScript?: string;
 }
 
 export interface A11yNode {
@@ -136,11 +138,60 @@ export interface BrokenLinksReport {
   brokenLinks: BrokenLink[];
 }
 
+export type VitalRating = 'good' | 'needs-improvement' | 'poor' | 'unavailable';
+
+export interface VitalMetric {
+  value: number | null;
+  unit: 'ms' | 'score';
+  rating: VitalRating;
+  threshold: {
+    good: number;
+    poor: number;
+  };
+}
+
+export interface ResourceEntrySummary {
+  url: string;
+  initiatorType: string;
+  transferBytes: number;
+  durationMs: number;
+}
+
+export interface PerformanceIssue {
+  code: string;
+  severity: 'error' | 'warning' | 'info';
+  message: string;
+  recommendation: string;
+  value?: number;
+}
+
+export interface PerformanceAuditReport {
+  url: string;
+  auditedAt: string;
+  score: number;
+  metrics: {
+    lcp: VitalMetric;
+    cls: VitalMetric;
+    inp: VitalMetric;
+    fcp: VitalMetric;
+    ttfb: VitalMetric;
+    domContentLoadedMs: number | null;
+    loadEventMs: number | null;
+  };
+  resources: {
+    totalRequests: number;
+    totalTransferBytes: number;
+    byType: Record<string, number>;
+    largestResources: ResourceEntrySummary[];
+  };
+  issues: PerformanceIssue[];
+}
+
 export type PriorityLevel = 'critical' | 'high' | 'medium' | 'low';
 
 export interface PriorityItem {
   priority: PriorityLevel;
-  source: 'accessibility' | 'seo' | 'links';
+  source: 'accessibility' | 'seo' | 'links' | 'performance';
   title: string;
   detail: string;
   selector?: string;
@@ -159,10 +210,90 @@ export interface FullPageAuditReport {
     seoErrors: number;
     seoWarnings: number;
     brokenLinksCount: number;
+    performanceScore?: number;
     totalPriorityIssues: number;
   };
   prioritizedIssues: Record<PriorityLevel, PriorityItem[]>;
   accessibility: A11yAuditReport;
   seo: SeoAuditReport;
   links: BrokenLinksReport;
+  performance?: PerformanceAuditReport;
+}
+
+export interface ScreenshotAnnotation {
+  index: number;
+  selector: string;
+  source: 'accessibility' | 'seo' | 'links';
+  severity: PriorityLevel;
+  label: string;
+  boundingBox?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  };
+}
+
+export interface AnnotatedScreenshotResult {
+  url: string;
+  auditedAt: string;
+  savedPath?: string;
+  mimeType: 'image/png';
+  fullPage: boolean;
+  viewport: {
+    width: number;
+    height: number;
+  };
+  totalAnnotated: number;
+  annotations: ScreenshotAnnotation[];
+  imageBase64: string;
+}
+
+export interface PageCrawlResult {
+  url: string;
+  status: 'ok' | 'error';
+  error?: string;
+  loadTimeMs?: number;
+  summary?: {
+    accessibilityViolations: number;
+    criticalA11yViolations: number;
+    seoScore: number;
+    brokenLinksCount: number;
+    performanceScore?: number;
+  };
+  topIssues?: PriorityItem[];
+}
+
+export interface SitemapAuditReport {
+  startUrl: string;
+  auditedAt: string;
+  discoveryMode: 'sitemap' | 'crawl';
+  maxPages: number;
+  pagesDiscovered: number;
+  pagesAudited: number;
+  pagesFailed: number;
+  aggregate: {
+    totalA11yViolations: number;
+    totalCriticalA11y: number;
+    averageSeoScore: number;
+    totalBrokenLinks: number;
+    averagePerformanceScore?: number;
+    worstPages: Array<{
+      url: string;
+      criticalCount: number;
+      seoScore: number;
+      brokenLinks: number;
+    }>;
+  };
+  pages: PageCrawlResult[];
+}
+
+export type ExportFormat = 'markdown' | 'sarif';
+
+export interface ExportReportResult {
+  url: string;
+  format: ExportFormat;
+  savedPath?: string;
+  summary: FullPageAuditReport['summary'];
+  content: string;
 }

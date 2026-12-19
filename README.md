@@ -151,14 +151,18 @@ Then point your MCP client to `dist/index.js`:
 
 ## 🛠️ Tools
 
-Four focused, read-only tools designed to keep model context clean and actionable:
+Eight focused tools designed to keep model context clean and actionable:
 
 | Tool | Description | Best Used For |
 | --- | --- | --- |
 | `audit_accessibility` | Runs `axe-core` WCAG 2.1 `AA`/`AAA` checks (ARIA, contrast, labels, landmarks). | Fixing a11y bugs in components |
 | `audit_seo` | Audits `<title>`, meta description, canonical, Open Graph, Twitter Card, `viewport`, `lang`, `h1`–`h6` hierarchy, and `img[alt]`. | Pre-launch SEO & social preview checks |
 | `check_broken_links` | Checks every `<a href>` in parallel via `HEAD` (auto-fallback to `GET` on `400/403/405/501`). | Catching dead internal/external links |
-| `full_page_audit` | Runs all 3 audits in **one browser session** and groups findings into `critical`, `high`, `medium`, `low`. | Full pre-PR or localhost health check |
+| `audit_performance` | Measures **Core Web Vitals** (`LCP`, `CLS`, `INP`, `FCP`, `TTFB`), page weight & largest resources. | Catching slow loads & layout shifts |
+| `full_page_audit` | Runs a11y, SEO, broken links & Web Vitals in **one browser session** grouped into `critical` → `low`. | Full pre-PR or localhost health check |
+| `capture_annotated_screenshot` | Highlights failing elements with numbered, severity-coded bounding boxes (`#1`, `#2`, ...) and returns a PNG + legend. | Visual debugging & stakeholder reviews |
+| `audit_sitemap` | Crawls `sitemap.xml` or internal links breadth-first up to 50 pages and ranks worst-performing routes. | Multi-page site audits |
+| `export_audit_report` | Exports a full audit as **GitHub-flavored Markdown** or **SARIF v2.1.0** (with optional `outputPath`). | GitHub Actions CI, PR comments & Code Scanning |
 
 <details>
 <summary><strong>📋 Parameters & Sample Output: <code>audit_accessibility</code></strong></summary>
@@ -308,10 +312,10 @@ npm test                      # Run end-to-end MCP stdio tests against a local H
 
 ## 🗺️ Roadmap
 
-- [ ] Multi-page site crawler (`audit_sitemap` / recursive internal crawl)
-- [ ] Core Web Vitals & performance metrics (LCP, CLS, INP)
-- [ ] Annotated screenshot capture highlighting failing elements
-- [ ] Exportable Markdown & SARIF reports for GitHub Actions CI
+- [x] Multi-page site crawler (`audit_sitemap` via `sitemap.xml` or BFS internal crawl)
+- [x] Core Web Vitals & performance metrics (`audit_performance`: LCP, CLS, INP, FCP, TTFB)
+- [x] Annotated screenshot capture highlighting failing elements (`capture_annotated_screenshot`)
+- [x] Exportable Markdown & SARIF v2.1.0 reports for GitHub Actions CI (`export_audit_report`)
 
 ---
 
