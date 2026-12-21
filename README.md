@@ -6,6 +6,7 @@
 
 Audit any live URL or `localhost` dev server in a real headless browser—and get exact **CSS selectors** and **HTML snippets** so your AI assistant can find the component and fix the code for you.
 
+[![CI](https://github.com/salihbasakk/a11y-check-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/salihbasakk/a11y-check-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -16,27 +17,17 @@ Audit any live URL or `localhost` dev server in a real headless browser—and ge
 [Quick Start](#-quick-start) •
 [Why This MCP?](#-why-a11y-check-mcp) •
 [Tools](#-tools) •
+[CI / CLI Mode](#-ci--cli-mode) •
 [Example Prompts](#-prompts-to-try) •
-[Architecture](#-how-it-works) •
-[Roadmap](#-roadmap)
+[Architecture](#-how-it-works)
 
 </div>
 
 ---
 
-<!-- Replace this block with a 15s demo GIF of Cursor/Claude fixing a localhost page -->
-```text
-You:   "Scan http://localhost:3000 with full_page_audit, list critical issues, and fix them in code."
-
-MCP:   🔍 Loaded http://localhost:3000 in 612ms (Chromium)
-       ❌ [critical] button-name   → #navbar > button.icon-btn   (<button class="icon-btn"><svg.../></button>)
-       ❌ [serious]  color-contrast → #hero-cta > p.subtitle     (contrast 2.41:1, expected 4.5:1)
-       ❌ [high]     broken-link    → footer > a.docs-link       (HTTP 404 → /docs/v1)
-       ⚠️ [warning]  seo (74/100)   → head                       (missing meta description & og:image)
-
-Agent: "Found all 4 issues in src/components/Navbar.tsx, Hero.tsx, Footer.tsx, and app/layout.tsx.
-        Applying fixes now..." ✅
-```
+<div align="center">
+  <img src="./assets/demo.svg" alt="a11y-check-mcp 15-second animated demo" width="880" />
+</div>
 
 ## ✨ Why `a11y-check-mcp`?
 
@@ -151,11 +142,12 @@ Then point your MCP client to `dist/index.js`:
 
 ## 🛠️ Tools
 
-Eight focused tools designed to keep model context clean and actionable:
+Nine focused tools designed to keep model context clean and actionable. All browser-based tools also support **Dark Mode (`colorScheme: "dark"`)**, **Reduced Motion (`reducedMotion: "reduce"`)**, and **Authenticated Pages (`headers` & `cookies`)**:
 
 | Tool | Description | Best Used For |
 | --- | --- | --- |
 | `audit_accessibility` | Runs `axe-core` WCAG 2.1 `AA`/`AAA` checks (ARIA, contrast, labels, landmarks). | Fixing a11y bugs in components |
+| `audit_keyboard_navigation` | Simulates real `Tab` presses to catch focus traps, invisible focus rings (`outline: none`), positive `tabindex`, and unreachable `onclick` elements. | Keyboard accessibility & WCAG 2.4.7 |
 | `audit_seo` | Audits `<title>`, meta description, canonical, Open Graph, Twitter Card, `viewport`, `lang`, `h1`–`h6` hierarchy, and `img[alt]`. | Pre-launch SEO & social preview checks |
 | `check_broken_links` | Checks every `<a href>` in parallel via `HEAD` (auto-fallback to `GET` on `400/403/405/501`). | Catching dead internal/external links |
 | `audit_performance` | Measures **Core Web Vitals** (`LCP`, `CLS`, `INP`, `FCP`, `TTFB`), page weight & largest resources. | Catching slow loads & layout shifts |
@@ -266,6 +258,40 @@ Eight focused tools designed to keep model context clean and actionable:
 - `waitUntil` *(optional)*
 
 </details>
+
+---
+
+## 🚀 CI / CLI Mode
+
+Use the exact same package in **GitHub Actions** or any CI pipeline without an LLM:
+
+```bash
+# Fail the build on critical issues and export SARIF + Markdown + annotated screenshot
+npx a11y-check-mcp --ci http://localhost:3000 \
+  --wcag AA \
+  --dark \
+  --fail-on critical \
+  --sarif audit.sarif \
+  --markdown audit.md \
+  --screenshot audit.png
+```
+
+```yaml
+# .github/workflows/a11y.yml
+- name: Run a11y & SEO Audit
+  run: |
+    npx playwright install --with-deps chromium
+    npx a11y-check-mcp --ci https://your-preview-url.example \
+      --fail-on critical \
+      --sarif audit.sarif \
+      --markdown "$GITHUB_STEP_SUMMARY"
+
+- name: Upload SARIF to GitHub Code Scanning
+  if: always()
+  uses: github/codeql-action/upload-sarif@v3
+  with:
+    sarif_file: audit.sarif
+```
 
 ---
 

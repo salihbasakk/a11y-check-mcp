@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="a11y-check-mcp 15-second animated demo showing Cursor auditing localhost:3000, highlighting failing elements, and fixing code">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    /* 15s looping choreography */
+    @keyframes fadeStep1 {
+      0%, 4% { opacity: 0; transform: translateY(4px); }
+      8%, 94% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
+    @keyframes fadeStep2 {
+      0%, 18% { opacity: 0; transform: translateY(4px); }
+      23%, 94% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
+    @keyframes fadeStep3 {
+      0%, 44% { opacity: 0; transform: translateY(4px); }
+      50%, 94% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
+    @keyframes fadeStep4 {
+      0%, 70% { opacity: 0; transform: translateY(4px); }
+      76%, 94% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; }
+    }
+    @keyframes showAnnotations {
+      0%, 20% { opacity: 0; }
+      25%, 70% { opacity: 1; }
+      76%, 100% { opacity: 0; }
+    }
+    @keyframes showFixedState {
+      0%, 72% { opacity: 0; }
+      78%, 94% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes progressBar {
+      0% { width: 0px; }
+      94% { width: 840px; }
+      100% { width: 840px; }
+    }
+    @keyframes pulseBox {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.45; }
+    }
+
+    .step1 { animation: fadeStep1 15s infinite; }
+    .step2 { animation: fadeStep2 15s infinite; }
+    .step3 { animation: fadeStep3 15s infinite; }
+    .step4 { animation: fadeStep4 15s infinite; }
+    .annotations { animation: showAnnotations 15s infinite; }
+    .fixed-state { animation: showFixedState 15s infinite; }
+    .progress { animation: progressBar 15s linear infinite; }
+    .pulse { animation: pulseBox 1.4s ease-in-out infinite; }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="10" y="10" width="860" height="420" rx="14" fill="url(#bgGrad)" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- Window Titlebar -->
+  <path d="M 10 24 Q 10 10 24 10 L 856 10 Q 870 10 870 24 L 870 46 L 10 46 Z" fill="#161b22"/>
+  <line x1="10" y1="46" x2="870" y2="46" stroke="#30363d" stroke-width="1"/>
+  <circle cx="32" cy="28" r="6" fill="#ff5f56"/>
+  <circle cx="52" cy="28" r="6" fill="#ffbd2e"/>
+  <circle cx="72" cy="28" r="6" fill="#27c93f"/>
+  <text x="440" y="32" text-anchor="middle" fill="#8b949e" font-size="12" class="font-mono">Cursor / Claude Code  —  a11y-check-mcp (stdio)</text>
+
+  <!-- Subtle Timeline Progress Bar -->
+  <rect x="20" y="422" width="840" height="3" rx="1.5" fill="#21262d"/>
+  <rect x="20" y="422" height="3" rx="1.5" fill="url(#accentGrad)" class="progress"/>
+
+  <!-- Divider between Chat (left) and Browser Preview (right) -->
+  <line x1="510" y1="46" x2="510" y2="416" stroke="#30363d" stroke-width="1"/>
+
+  <!-- ==================== LEFT PANE: AI CHAT ==================== -->
+  <text x="28" y="70" fill="#8b949e" font-size="11" font-weight="600" letter-spacing="0.06em" class="font-sans">AI ASSISTANT</text>
+
+  <!-- Step 1: User Prompt -->
+  <g class="step1">
+    <rect x="28" y="82" width="464" height="44" rx="8" fill="#1f2937" stroke="#374151" stroke-width="1"/>
+    <text x="42" y="100" fill="#93c5fd" font-size="11" font-weight="700" class="font-sans">YOU</text>
+    <text x="42" y="117" fill="#f3f4f6" font-size="12" class="font-mono">Audit localhost:3000 with full_page_audit &amp; fix issues</text>
+  </g>
+
+  <!-- Step 2: MCP Tool Result -->
+  <g class="step2">
+    <rect x="28" y="136" width="464" height="106" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <rect x="40" y="146" width="128" height="18" rx="4" fill="#1e1b4b" stroke="#4f46e5" stroke-width="0.8"/>
+    <text x="104" y="159" text-anchor="middle" fill="#a5b4fc" font-size="10.5" font-weight="600" class="font-mono">⚡ full_page_audit</text>
+    <text x="178" y="159" fill="#8b949e" font-size="10.5" class="font-mono">Chromium · 580ms · SEO 72/100 · LCP 1.2s</text>
+
+    <text x="42" y="182" fill="#f87171" font-size="11.5" class="font-mono">[critical] button-name</text>
+    <text x="205" y="182" fill="#9ca3af" font-size="11" class="font-mono">→ #nav &gt; button.icon-btn</text>
+
+    <text x="42" y="201" fill="#fb923c" font-size="11.5" class="font-mono">[serious]  color-contrast</text>
+    <text x="218" y="201" fill="#9ca3af" font-size="11" class="font-mono">→ #hero &gt; p.subtitle (2.4:1)</text>
+
+    <text x="42" y="220" fill="#fb923c" font-size="11.5" class="font-mono">[high]     broken-link</text>
+    <text x="205" y="220" fill="#9ca3af" font-size="11" class="font-mono">→ footer &gt; a.docs (HTTP 404)</text>
+
+    <text x="42" y="236" fill="#6b7280" font-size="10" class="font-mono">HTML snippets + CSS selectors returned for direct code patching</text>
+  </g>
+
+  <!-- Step 3: Code Diff Applied -->
+  <g class="step3">
+    <rect x="28" y="252" width="464" height="84" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+    <text x="42" y="269" fill="#38bdf8" font-size="11" font-weight="700" class="font-sans">AGENT · Patching src/components/Navbar.tsx &amp; Hero.tsx</text>
+    <rect x="40" y="278" width="440" height="16" rx="3" fill="rgba(239,68,68,0.14)"/>
+    <text x="46" y="290" fill="#fca5a5" font-size="11" class="font-mono">- &lt;button className="icon-btn"&gt;&lt;MenuIcon /&gt;&lt;/button&gt;</text>
+    <rect x="40" y="296" width="440" height="16" rx="3" fill="rgba(34,197,94,0.16)"/>
+    <text x="46" y="308" fill="#86efac" font-size="11" class="font-mono">+ &lt;button className="icon-btn" aria-label="Open menu"&gt;...&lt;/button&gt;</text>
+    <rect x="40" y="314" width="440" height="16" rx="3" fill="rgba(34,197,94,0.16)"/>
+    <text x="46" y="326" fill="#86efac" font-size="11" class="font-mono">+ &lt;p className="subtitle text-slate-200"&gt;...&lt;/p&gt;  // contrast 11.4:1</text>
+  </g>
+
+  <!-- Step 4: Re-audit Verified -->
+  <g class="step4">
+    <rect x="28" y="346" width="464" height="58" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1"/>
+    <text x="44" y="369" fill="#34d399" font-size="12.5" font-weight="700" class="font-sans">✓ Re-audit Passed on http://localhost:3000</text>
+    <text x="44" y="390" fill="#d1fae5" font-size="11.5" class="font-mono">0 critical a11y · SEO 98/100 · 0 broken links · Perf 97/100</text>
+  </g>
+
+  <!-- ==================== RIGHT PANE: ANNOTATED PREVIEW ==================== -->
+  <text x="530" y="70" fill="#8b949e" font-size="11" font-weight="600" letter-spacing="0.06em" class="font-sans">ANNOTATED PREVIEW</text>
+
+  <!-- Mini Browser Chrome -->
+  <rect x="530" y="82" width="322" height="322" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="542" y="92" width="298" height="22" rx="5" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="554" y="107" fill="#8b949e" font-size="11" class="font-mono">http://localhost:3000</text>
+
+  <!-- Mini Page Content -->
+  <rect x="542" y="122" width="298" height="270" rx="6" fill="#0f172a"/>
+
+  <!-- Mini Navbar -->
+  <rect x="542" y="122" width="298" height="38" rx="6" fill="#1e293b"/>
+  <text x="556" y="145" fill="#e2e8f0" font-size="12" font-weight="700" class="font-sans">Acme App</text>
+  <!-- Icon button (#1) -->
+  <rect x="802" y="130" width="26" height="22" rx="4" fill="#334155"/>
+  <line x1="808" y1="137" x2="822" y2="137" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="808" y1="141" x2="822" y2="141" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="808" y1="145" x2="822" y2="145" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Mini Hero -->
+  <text x="558" y="192" fill="#f8fafc" font-size="18" font-weight="700" class="font-sans">Ship accessible apps</text>
+  <!-- Low contrast subtitle (#2) -->
+  <text x="558" y="216" fill="#475569" font-size="11.5" class="font-sans">Automated checks right inside your editor.</text>
+  <!-- CTA Button -->
+  <rect x="558" y="232" width="108" height="30" rx="6" fill="#4f46e5"/>
+  <text x="612" y="251" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="600" class="font-sans">Get Started</text>
+
+  <!-- Mini Cards -->
+  <rect x="558" y="278" width="126" height="58" rx="6" fill="#1e293b"/>
+  <rect x="568" y="290" width="60" height="8" rx="3" fill="#475569"/>
+  <rect x="568" y="305" width="96" height="6" rx="3" fill="#334155"/>
+  <rect x="568" y="317" width="80" height="6" rx="3" fill="#334155"/>
+
+  <rect x="698" y="278" width="126" height="58" rx="6" fill="#1e293b"/>
+  <rect x="708" y="290" width="66" height="8" rx="3" fill="#475569"/>
+  <rect x="708" y="305" width="92" height="6" rx="3" fill="#334155"/>
+  <rect x="708" y="317" width="76" height="6" rx="3" fill="#334155"/>
+
+  <!-- Mini Footer with broken link (#3) -->
+  <line x1="558" y1="354" x2="824" y2="354" stroke="#1e293b" stroke-width="1"/>
+  <text x="558" y="375" fill="#64748b" font-size="10.5" class="font-sans">Pricing</text>
+  <text x="612" y="375" fill="#64748b" font-size="10.5" class="font-sans">Blog</text>
+  <text x="652" y="375" fill="#94a3b8" font-size="10.5" text-decoration="underline" class="font-sans">Docs (/v1)</text>
+
+  <!-- Annotated Overlay Boxes (#1, #2, #3) -->
+  <g class="annotations">
+    <!-- #1 Critical: icon button -->
+    <rect x="799" y="127" width="32" height="28" rx="4" fill="rgba(220,38,38,0.18)" stroke="#ef4444" stroke-width="2.2" class="pulse"/>
+    <rect x="774" y="125" width="22" height="16" rx="3" fill="#dc2626"/>
+    <text x="785" y="137" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" class="font-mono">#1</text>
+
+    <!-- #2 Serious: low contrast text -->
+    <rect x="553" y="201" width="232" height="22" rx="4" fill="rgba(234,88,12,0.16)" stroke="#f97316" stroke-width="2.2" class="pulse"/>
+    <rect x="553" y="185" width="22" height="16" rx="3" fill="#ea580c"/>
+    <text x="564" y="197" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" class="font-mono">#2</text>
+
+    <!-- #3 High: broken link -->
+    <rect x="648" y="361" width="60" height="20" rx="4" fill="rgba(234,88,12,0.16)" stroke="#f97316" stroke-width="2.2" class="pulse"/>
+    <rect x="711" y="361" width="22" height="16" rx="3" fill="#ea580c"/>
+    <text x="722" y="373" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" class="font-mono">#3</text>
+  </g>
+
+  <!-- Fixed State Overlay -->
+  <g class="fixed-state">
+    <!-- Crisp contrast subtitle replacement -->
+    <rect x="556" y="203" width="232" height="18" fill="#0f172a"/>
+    <text x="558" y="216" fill="#e2e8f0" font-size="11.5" class="font-sans">Automated checks right inside your editor.</text>
+
+    <!-- Green Verified Pill -->
+    <rect x="580" y="294" width="222" height="36" rx="18" fill="#065f46" stroke="#10b981" stroke-width="1.5"/>
+    <text x="691" y="317" text-anchor="middle" fill="#ecfdf5" font-size="12.5" font-weight="700" class="font-sans">✓ WCAG AA · SEO 98 · 0 Broken</text>
+  </g>
+</svg>

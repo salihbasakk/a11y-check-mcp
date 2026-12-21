@@ -1,7 +1,10 @@
 import { normalizeUrl, withPage } from '../browser.js';
 import { buildPrioritizedIssues, flattenTopPriorityIssues } from '../prioritize.js';
 import type {
+  AuthCookie,
+  ColorScheme,
   PageCrawlResult,
+  ReducedMotion,
   SitemapAuditReport,
   WaitUntilStrategy,
   WcagLevel,
@@ -19,6 +22,10 @@ export interface SitemapAuditOptions {
   includePerformance?: boolean;
   useSitemap?: boolean;
   waitUntil?: WaitUntilStrategy;
+  colorScheme?: ColorScheme;
+  reducedMotion?: ReducedMotion;
+  headers?: Record<string, string>;
+  cookies?: AuthCookie[];
 }
 
 const DEFAULT_MAX_PAGES = 10;
@@ -162,6 +169,10 @@ export async function runSitemapAudit(
         current.url,
         {
           waitUntil: options.waitUntil,
+          colorScheme: options.colorScheme,
+          reducedMotion: options.reducedMotion,
+          headers: options.headers,
+          cookies: options.cookies,
           initScript: includePerformance ? WEB_VITALS_INIT_SCRIPT : undefined,
         },
         async (page, resolvedUrl, loadTimeMs) => {

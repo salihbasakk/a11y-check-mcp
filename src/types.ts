@@ -4,6 +4,18 @@ export type WcagLevel = 'AA' | 'AAA';
 
 export type WaitUntilStrategy = 'load' | 'domcontentloaded' | 'networkidle';
 
+export type ColorScheme = 'light' | 'dark' | 'no-preference';
+
+export type ReducedMotion = 'reduce' | 'no-preference';
+
+export interface AuthCookie {
+  name: string;
+  value: string;
+  url?: string;
+  domain?: string;
+  path?: string;
+}
+
 export interface PageLoadOptions {
   viewport?: {
     width: number;
@@ -11,6 +23,14 @@ export interface PageLoadOptions {
   };
   waitUntil?: WaitUntilStrategy;
   timeoutMs?: number;
+  /** Emulate prefers-color-scheme (light, dark, no-preference). */
+  colorScheme?: ColorScheme;
+  /** Emulate prefers-reduced-motion (reduce, no-preference). */
+  reducedMotion?: ReducedMotion;
+  /** Extra HTTP headers sent on every request (e.g. Authorization: Bearer ...). */
+  headers?: Record<string, string>;
+  /** Cookies injected into the isolated browser context before navigation. */
+  cookies?: AuthCookie[];
   /** Optional init script injected before navigation (used for Core Web Vitals observers). */
   initScript?: string;
 }
@@ -296,4 +316,51 @@ export interface ExportReportResult {
   savedPath?: string;
   summary: FullPageAuditReport['summary'];
   content: string;
+}
+
+export interface TabStopItem {
+  step: number;
+  tag: string;
+  role: string | null;
+  text: string;
+  tabIndex: number;
+  selector: string;
+  html: string;
+  hasVisibleFocus: boolean;
+  focusStyle: {
+    outlineStyle: string;
+    outlineWidth: string;
+    outlineColor: string;
+    boxShadow: string;
+  };
+}
+
+export interface KeyboardIssue {
+  code:
+    | 'focus-trap'
+    | 'invisible-focus-indicator'
+    | 'positive-tabindex'
+    | 'missing-skip-link'
+    | 'unreachable-interactive-element';
+  severity: 'error' | 'warning' | 'info';
+  message: string;
+  recommendation: string;
+  selector?: string;
+  html?: string;
+}
+
+export interface KeyboardAuditReport {
+  url: string;
+  auditedAt: string;
+  summary: {
+    tabStopsVisited: number;
+    uniqueElementsFocused: number;
+    invisibleFocusCount: number;
+    positiveTabIndexCount: number;
+    unreachableInteractiveCount: number;
+    focusTrapDetected: boolean;
+    hasSkipLink: boolean;
+  };
+  tabOrder: TabStopItem[];
+  issues: KeyboardIssue[];
 }

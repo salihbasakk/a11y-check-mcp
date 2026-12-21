@@ -97,9 +97,23 @@ export async function withPage<T>(
   const context = await browser.newContext({
     viewport,
     ignoreHTTPSErrors: true,
+    colorScheme: options.colorScheme,
+    reducedMotion: options.reducedMotion,
+    extraHTTPHeaders: options.headers,
     userAgent:
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 AccessibilityMCP/1.0',
   });
+
+  if (options.cookies && options.cookies.length > 0) {
+    const normalizedCookies = options.cookies.map((cookie) => ({
+      name: cookie.name,
+      value: cookie.value,
+      ...(cookie.domain
+        ? { domain: cookie.domain, path: cookie.path ?? '/' }
+        : { url: cookie.url ?? url }),
+    }));
+    await context.addCookies(normalizedCookies);
+  }
 
   if (options.initScript) {
     await context.addInitScript(options.initScript);
